@@ -84,3 +84,5 @@ Three of the causes above were fixed the same day:
 On these 14 repositories, findings went from 291 to 270: 21 false positives gone, all 63 true positives kept, and the tuning set unchanged. Two causes were left as they are, because both are judgements about intent the code cannot show: tables tied to users that the app publishes on purpose (24), and database functions that check the caller themselves (12).
 
 By the rule above, these repositories have joined the tuning set, now 66 repositories at 54.1%. This post's 21.6%, and 45.7% across the three sets, stay the honest held-out figures until a fourth set is measured.
+
+The fourth set has now been measured: [A fourth held-out set](/2026/12/fourth-held-out-set/).
