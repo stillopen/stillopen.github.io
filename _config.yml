@@ -1,0 +1,16 @@
+title: stillopen
+description: Notes on stillopen, a security audit for SaaS applications on Next.js, Express or FastAPI with Supabase, Stripe and Vercel.
+url: https://stillopen.github.io
+repository: stillopen/stillopen
+timezone: UTC
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+permalink: /:year/:month/:title/
+exclude:
+  - README.md
+  - .denylist
+  - vendor
+  - Gemfile
+  - Gemfile.lock

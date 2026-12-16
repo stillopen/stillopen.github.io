@@ -1,0 +1,10 @@
+# Local, never committed: the pre-push guard's list of private names.
+.denylist
+
+# Jekyll's build output and caches.
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/

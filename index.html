@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<p>Notes on <a href="https://github.com/{{ site.repository }}">stillopen</a>, a security audit for SaaS applications on Next.js, Express or FastAPI with Supabase, Stripe and Vercel: how its checks are measured, what the measurements found, and flaws in public code once they are fixed or disclosed.</p>
+
+<ul class="posts">
+{% for post in site.posts %}
+  <li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+{% endfor %}
+</ul>
