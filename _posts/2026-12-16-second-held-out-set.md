@@ -86,3 +86,17 @@ The tuning set now scores 53.2%, below this held-out set. Its findings are 31% r
 ## How the verdicts were made
 
 The 649 verdicts were drafted by Claude in eight parallel batches, each finding judged against its check's own document and the code at the pinned commit. The flaws headed for disclosure were read in the code a second time. None of the verdicts has been confirmed by a person yet.
+
+## Update, 16 December: the first fixes
+
+Two of the causes above were fixed the same day, with a smaller third:
+
+- **Status refreshes.** An update that only stores what another service just answered is no longer a change. It has to be made under an `if` that tests the answer, with every value taken from the answer or a literal. A value from the request, or a name that is also given one, keeps it a change.
+- **Commits with nothing to save.** A SQLAlchemy commit now counts only when the code the route runs (its dependencies, the functions it calls and the ones it hands to another) can leave the session something to save other than a use timestamp.
+- **Factory names.** A function named for something it makes in memory, such as `createTrpcClientFromCtx` or `createHealthResponse`, is no longer read as a write.
+
+On these 15 repositories, findings went from 649 to 625: 24 false positives gone, all 426 true positives kept, and nothing new reported. The tuning set did not change. The rules are narrow on purpose. A product whose refresh runs through several helpers (27 findings) is still reported, and so are commits after code that sets attributes of objects the analysis cannot tell from rows. The route checks now stand at 5 true of 83 findings here: the fixes remove noise, they do not make the checks find more.
+
+The single-user apps were left as they are. The local build behind 12 of those findings answers requests from any origin, so a web page open in the user's browser can reach its routes, and a way to declare an app single-user would hide that.
+
+By the rule above, these 15 repositories have joined the tuning set, now 52 repositories at 61.4%, and this post's 65.6% stays the honest held-out figure until a third set is measured.

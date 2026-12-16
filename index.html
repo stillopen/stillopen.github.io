@@ -24,7 +24,7 @@ layout: default
       <span><i class="sw" style="background: var(--hot)"></i>False<b>{{ h.false }}</b></span>
       <span><i class="sw" style="background: var(--line)"></i>Not labelled<b>{{ h.unlabelled }}</b></span>
     </div>
-    <p class="note">Public repositories pinned before any of these numbers were seen, run once, and labelled before any check was changed. One of them, a collection of about 40 near-identical template apps, produced half the findings: <a href="{{ '/2026/12/second-held-out-set/' | relative_url }}">the write-up</a> gives the figure without it and splits it by check.</p>
+    <p class="note">Public repositories pinned before any of these numbers were seen, run once, and labelled before any check was changed. One of them, a collection of about 40 near-identical template apps, produced half the findings: <a href="{{ '/2026/12/second-held-out-set/' | relative_url }}">the write-up</a> gives the figure without it and splits it by check. Fixes have since been made against these repositories, so they moved to the tuning set; the next estimate needs a third held-out set.</p>
     {% else %}
     <p class="big">&ndash;</p>
     <p class="note">Pinned, not yet run or labelled.</p>
@@ -39,7 +39,7 @@ layout: default
       <dt>True</dt><dd>{{ t.true }}</dd>
       <dt>False</dt><dd>{{ t.false }}</dd>
     </dl>
-    <p class="note">Every repository the checks have been fixed against, the first held-out set's 13 included. It scores below the held-out set because a third of its findings come from the three route checks, the weakest.</p>
+    <p class="note">Every repository the checks have been fixed against, both held-out sets included. It scores below the held-out figure because a fifth of its findings come from the three route checks, 12% of them true; the other checks' findings are 75% true.</p>
   </section>
 </div>
 
