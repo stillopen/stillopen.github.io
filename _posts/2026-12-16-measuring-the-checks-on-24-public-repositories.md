@@ -1,5 +1,6 @@
 ---
 layout: post
+tags: [benchmark]
 title: Measuring the checks on 24 public repositories
 description: What a labelled benchmark of 24 public SaaS repositories showed about stillopen's checks, including the gap precision could not show.
 ---
@@ -50,3 +51,7 @@ Reading the missing routes nearly doubled the findings, and the new ones had the
 - 39 findings from the latest run are not labelled yet.
 
 Some of the true positives are real flaws in public code. They are being reported to the maintainers first, and will be written about here once they are fixed or the disclosure period has passed.
+
+## Update, 16 December
+
+The 39 findings were labelled the same day: 14 true and 25 false. Precision on the tuning set is now 80.8%: 182 findings, 147 true and 35 false. Most of the new false positives are writes behind a check the analysis does not recognise yet: a cron route's secret, an OAuth callback's single-use state, a webhook's IP allowlist. The 14 true positives are sample routes that change billing data for whoever calls them, with no check of who is calling. The [overview](/) shows the latest numbers.

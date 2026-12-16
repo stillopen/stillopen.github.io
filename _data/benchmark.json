@@ -1,0 +1,36 @@
+{
+ "confirmed": 0,
+ "held_out_repos": 13,
+ "history": [
+  {
+   "findings": 143,
+   "precision_percent": "93.0",
+   "scored": "2026-12-15T14:00:37Z"
+  },
+  {
+   "findings": 182,
+   "precision_percent": "80.8",
+   "scored": "2026-12-16T01:02:33Z"
+  }
+ ],
+ "labels": 299,
+ "scored": "2026-12-16T01:02:33Z",
+ "sets": {
+  "held-out": {
+   "false": 0,
+   "findings": 0,
+   "precision_percent": "0",
+   "repos": 0,
+   "true": 0,
+   "unlabelled": 0
+  },
+  "tuning": {
+   "false": 35,
+   "findings": 182,
+   "precision_percent": "80.8",
+   "repos": 24,
+   "true": 147,
+   "unlabelled": 0
+  }
+ }
+}

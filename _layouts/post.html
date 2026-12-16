@@ -1,8 +1,15 @@
 ---
 layout: default
 ---
-<article>
+<header class="post-head">
+  <p class="label kicker">Post</p>
   <h1>{{ page.title }}</h1>
-  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+  <div class="meta">
+    <time class="chip dim" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+    {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+  </div>
+</header>
+<article class="post">
 {{ content }}
 </article>
+<p class="note"><a class="link" href="{{ '/' | relative_url }}">&larr; Overview</a></p>
