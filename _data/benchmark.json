@@ -1,6 +1,6 @@
 {
  "confirmed": 0,
- "held_out_repos": 13,
+ "held_out_repos": 0,
  "history": [
   {
    "findings": 143,
@@ -19,10 +19,16 @@
    "precision_percent": "80.8",
    "scored": "2026-12-16T01:38:15Z",
    "set": "tuning"
+  },
+  {
+   "findings": 535,
+   "precision_percent": "50.8",
+   "scored": "2026-12-16T02:15:33Z",
+   "set": "tuning"
   }
  ],
  "labels": 703,
- "scored": "2026-12-16T01:38:15Z",
+ "scored": "2026-12-16T02:15:33Z",
  "sets": {
   "held-out": {
    "checks": [
@@ -215,50 +221,98 @@
    "checks": [
     {
      "check": "CFG-004",
-     "false": 5,
-     "findings": 52,
-     "precision_percent": "90.4",
-     "true": 47,
+     "false": 26,
+     "findings": 116,
+     "precision_percent": "77.6",
+     "true": 90,
+     "unlabelled": 0
+    },
+    {
+     "check": "AUTH-008",
+     "false": 58,
+     "findings": 75,
+     "precision_percent": "22.7",
+     "true": 17,
      "unlabelled": 0
     },
     {
      "check": "APP-003",
-     "false": 21,
-     "findings": 23,
-     "precision_percent": "8.7",
-     "true": 2,
+     "false": 67,
+     "findings": 72,
+     "precision_percent": "6.9",
+     "true": 5,
      "unlabelled": 0
     },
     {
      "check": "CI-003",
      "false": 0,
-     "findings": 22,
+     "findings": 63,
      "precision_percent": "100.0",
-     "true": 22,
+     "true": 63,
      "unlabelled": 0
     },
     {
-     "check": "AUTH-008",
-     "false": 4,
-     "findings": 19,
-     "precision_percent": "78.9",
-     "true": 15,
+     "check": "PW-011",
+     "false": 33,
+     "findings": 34,
+     "precision_percent": "2.9",
+     "true": 1,
+     "unlabelled": 0
+    },
+    {
+     "check": "SEC-004",
+     "false": 13,
+     "findings": 33,
+     "precision_percent": "60.6",
+     "true": 20,
      "unlabelled": 0
     },
     {
      "check": "AB-003",
-     "false": 0,
-     "findings": 14,
-     "precision_percent": "100.0",
-     "true": 14,
+     "false": 2,
+     "findings": 26,
+     "precision_percent": "92.3",
+     "true": 24,
      "unlabelled": 0
     },
     {
      "check": "AB-001",
-     "false": 0,
-     "findings": 12,
-     "precision_percent": "100.0",
+     "false": 5,
+     "findings": 17,
+     "precision_percent": "70.6",
      "true": 12,
+     "unlabelled": 0
+    },
+    {
+     "check": "AUTH-003",
+     "false": 3,
+     "findings": 11,
+     "precision_percent": "72.7",
+     "true": 8,
+     "unlabelled": 0
+    },
+    {
+     "check": "WH-002",
+     "false": 10,
+     "findings": 11,
+     "precision_percent": "9.1",
+     "true": 1,
+     "unlabelled": 0
+    },
+    {
+     "check": "PAY-003",
+     "false": 9,
+     "findings": 9,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
+     "check": "PAY-011",
+     "false": 8,
+     "findings": 8,
+     "precision_percent": "0.0",
+     "true": 0,
      "unlabelled": 0
     },
     {
@@ -270,11 +324,19 @@
      "unlabelled": 0
     },
     {
-     "check": "AUTH-003",
-     "false": 0,
+     "check": "WH-004",
+     "false": 3,
+     "findings": 8,
+     "precision_percent": "62.5",
+     "true": 5,
+     "unlabelled": 0
+    },
+    {
+     "check": "AUTH-006",
+     "false": 4,
      "findings": 6,
-     "precision_percent": "100.0",
-     "true": 6,
+     "precision_percent": "33.3",
+     "true": 2,
      "unlabelled": 0
     },
     {
@@ -286,6 +348,22 @@
      "unlabelled": 0
     },
     {
+     "check": "SEC-001",
+     "false": 5,
+     "findings": 5,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
+     "check": "CFG-003",
+     "false": 4,
+     "findings": 4,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
      "check": "PAY-001",
      "false": 0,
      "findings": 4,
@@ -294,11 +372,19 @@
      "unlabelled": 0
     },
     {
-     "check": "SEC-004",
-     "false": 0,
+     "check": "PW-004",
+     "false": 4,
      "findings": 4,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
+     "check": "AB-005",
+     "false": 0,
+     "findings": 3,
      "precision_percent": "100.0",
-     "true": 4,
+     "true": 3,
      "unlabelled": 0
     },
     {
@@ -310,19 +396,35 @@
      "unlabelled": 0
     },
     {
-     "check": "WH-004",
-     "false": 0,
+     "check": "WH-003",
+     "false": 2,
      "findings": 3,
-     "precision_percent": "100.0",
-     "true": 3,
+     "precision_percent": "33.3",
+     "true": 1,
      "unlabelled": 0
     },
     {
-     "check": "AB-005",
+     "check": "PAY-002",
+     "false": 1,
+     "findings": 2,
+     "precision_percent": "50.0",
+     "true": 1,
+     "unlabelled": 0
+    },
+    {
+     "check": "SEC-002",
      "false": 0,
      "findings": 2,
      "precision_percent": "100.0",
      "true": 2,
+     "unlabelled": 0
+    },
+    {
+     "check": "CFG-001",
+     "false": 1,
+     "findings": 1,
+     "precision_percent": "0.0",
+     "true": 0,
      "unlabelled": 0
     },
     {
@@ -340,38 +442,14 @@
      "precision_percent": "100.0",
      "true": 1,
      "unlabelled": 0
-    },
-    {
-     "check": "SEC-002",
-     "false": 0,
-     "findings": 1,
-     "precision_percent": "100.0",
-     "true": 1,
-     "unlabelled": 0
-    },
-    {
-     "check": "WH-002",
-     "false": 0,
-     "findings": 1,
-     "precision_percent": "100.0",
-     "true": 1,
-     "unlabelled": 0
-    },
-    {
-     "check": "WH-003",
-     "false": 0,
-     "findings": 1,
-     "precision_percent": "100.0",
-     "true": 1,
-     "unlabelled": 0
     }
    ],
-   "false": 35,
-   "findings": 182,
-   "precision_percent": "80.8",
-   "repos": 24,
-   "scored": "2026-12-16T01:38:15Z",
-   "true": 147,
+   "false": 263,
+   "findings": 535,
+   "precision_percent": "50.8",
+   "repos": 37,
+   "scored": "2026-12-16T02:15:33Z",
+   "true": 272,
    "unlabelled": 0
   }
  }

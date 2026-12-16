@@ -7,7 +7,7 @@ layout: default
 <p class="label kicker">Overview</p>
 {% if h.findings > 0 %}
 <h1>{{ h.findings }} findings on {{ h.repos }} repositories the checks were never tuned against: {{ h.precision_percent }}% true.</h1>
-<p class="lede">The latest benchmark of stillopen's deterministic checks. On the {{ t.repos }} repositories they were fixed against, {{ t.precision_percent }}% of findings are true; on {{ h.repos }} held out from that work, {{ h.precision_percent }}%. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
+<p class="lede">The last held-out measurement of stillopen's deterministic checks, taken before any fix used those repositories. On the {{ t.repos }} repositories the checks have since been fixed against, {{ t.precision_percent }}% of findings are true. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
 {% else %}
 <h1>{{ t.findings }} findings on {{ t.repos }} repositories, {{ t.precision_percent }}% true.</h1>
 <p class="lede">The latest benchmark of stillopen's deterministic checks. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
@@ -15,7 +15,7 @@ layout: default
 
 <div class="grid">
   <section class="panel span-7" aria-labelledby="heldout">
-    <div class="panel-head"><span class="label" id="heldout">Held-out set</span><span class="label">{{ b.held_out_repos }} repositories</span></div>
+    <div class="panel-head"><span class="label" id="heldout">Held-out set</span><span class="label">{{ h.repos }} repositories, {{ h.scored | date: "%-d %b %Y" }}</span></div>
     {% if h.findings > 0 %}
     <p class="big">{{ h.precision_percent }}<small>% true</small></p>
     <div class="ticks" aria-hidden="true">{% if h.true > 0 %}{% for i in (1..h.true) %}<i class="true"></i>{% endfor %}{% endif %}{% if h.false > 0 %}{% for i in (1..h.false) %}<i class="false"></i>{% endfor %}{% endif %}{% if h.unlabelled > 0 %}{% for i in (1..h.unlabelled) %}<i></i>{% endfor %}{% endif %}</div>
@@ -24,7 +24,7 @@ layout: default
       <span><i class="sw" style="background: var(--hot)"></i>False<b>{{ h.false }}</b></span>
       <span><i class="sw" style="background: var(--line)"></i>Not labelled<b>{{ h.unlabelled }}</b></span>
     </div>
-    <p class="note">Public repositories pinned before any of these numbers were seen, and labelled before any check was changed. This is the honest estimate.</p>
+    <p class="note">Public repositories pinned before any of these numbers were seen, and labelled before any check was changed. This is the honest estimate. Fixes have since been made against these repositories, so they moved to the tuning set; the next estimate needs a new held-out set.</p>
     {% else %}
     <p class="big">&ndash;</p>
     <p class="note">Pinned, not yet run or labelled.</p>
@@ -39,7 +39,7 @@ layout: default
       <dt>True</dt><dd>{{ t.true }}</dd>
       <dt>False</dt><dd>{{ t.false }}</dd>
     </dl>
-    <p class="note">The checks were fixed against these repositories, so this precision is optimistic.</p>
+    <p class="note">Every repository the checks have been fixed against, the 13 former held-out ones included, so this precision is optimistic.</p>
   </section>
 </div>
 

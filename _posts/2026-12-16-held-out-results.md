@@ -64,3 +64,13 @@ The checks that held up read one thing in one place: a workflow line, a model ca
 ## How the verdicts were made
 
 The 404 verdicts were drafted by Claude in eight parallel batches, each finding judged against its check's own document and the code at the pinned commit, with 51 marked as judgement calls. Four of the claims the largest groups of false positives rest on were checked against the code a second time. None has been confirmed by a person yet.
+
+## Update, 16 December: the first fixes
+
+Three of the causes above were fixed the same day, and measured on all 37 repositories:
+
+- **Router prefixes.** FastAPI includes were bound by a file's stem, so every module called `endpoints.py` shared one entry. Routes are now bound to the module their import names, and a parent router's own prefix joins its children's paths. The same shortcut had a worse side that precision could not show: one include's auth dependency counted as protecting every router with the same file name, which could hide a route that is open. A router reached more than one way now counts as protected only if every way is.
+- **Helpers judged by their name.** A function of the project is now judged by what its body does, so a factory called `createMethodNotAllowedHandler` that only answers 405 is no longer a write.
+- **Logging helpers.** What a project's own `log()` reaches, such as a post to a chat webhook, no longer counts as a GET changing data. The live scan still treats it as a write.
+
+On the 13 repositories above, findings went from 404 to 353: 51 false positives gone and every true positive still reported. Those repositories have now been used to make fixes, so by the rule above they joined the tuning set, and this post's 30.9% stays the honest held-out figure until a new held-out set is measured.
