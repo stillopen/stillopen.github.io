@@ -72,3 +72,15 @@ One route with no sign-in, which reads every user's records and runs any of thei
 ## How the verdicts were made
 
 The 291 verdicts were drafted by Claude in eight parallel batches, each finding judged against its check's own document and the code at the pinned commit. The flaws headed for disclosure were read in the code a second time. None of the verdicts has been confirmed by a person yet.
+
+## Update, 16 December: the database fixes
+
+Three of the causes above were fixed the same day:
+
+- **A revoke in a loop.** A DO block that revokes EXECUTE from each function a query of `pg_proc` finds now closes them, as a revoke on all functions in the schema would. Any condition the check cannot read, or anything else in the loop, and the block still counts for nothing.
+- **Archived migrations.** Files in a folder inside `supabase/migrations` are no longer read, since the Supabase CLI applies only the files directly in it.
+- **A service-role policy.** A policy whose only condition is `auth.role() = 'service_role'` no longer counts as letting users update a row.
+
+On these 14 repositories, findings went from 291 to 270: 21 false positives gone, all 63 true positives kept, and the tuning set unchanged. Two causes were left as they are, because both are judgements about intent the code cannot show: tables tied to users that the app publishes on purpose (24), and database functions that check the caller themselves (12).
+
+By the rule above, these repositories have joined the tuning set, now 66 repositories at 54.1%. This post's 21.6%, and 45.7% across the three sets, stay the honest held-out figures until a fourth set is measured.
