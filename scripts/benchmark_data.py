@@ -37,14 +37,32 @@ def build(bench):
     with open(os.path.join(bench, "corpus.json"), encoding="utf-8") as handle:
         corpus = json.load(handle)["repos"]
     latest = records[-1]
+    # A run may score one set only, so each set's numbers come from the latest record that scored it.
+    sets = {name: {key: 0 for key in COUNTS} for name in SETS}
+    for name in SETS:
+        for record in reversed(records):
+            counts = summary(record)[name]
+            if counts["repos"]:
+                checks = [dict(check=check, precision_percent=percent(found), **found)
+                          for check, found in ((record.get("checks") or {}).get(name) or {}).items()]
+                sets[name] = dict(counts, scored=record["scored"],
+                                  checks=sorted(checks, key=lambda item: (-item["findings"], item["check"])))
+                break
+        sets[name].setdefault("precision_percent", "0")
+    rows = {}
+    for record in records:          # one row a run and set: the last time it was scored
+        for name, counts in summary(record).items():
+            if counts["repos"]:
+                rows[(record.get("run"), name)] = dict(scored=record["scored"], set=name, findings=counts["findings"],
+                                                       precision_percent=counts["precision_percent"])
+    history = sorted(rows.values(), key=lambda row: row["scored"])
     return {
         "scored": latest["scored"],
         "labels": int(latest.get("labels") or 0),
         "confirmed": int(latest.get("confirmed") or 0),
         "held_out_repos": sum(1 for repo in corpus if repo.get("set") == "held-out"),
-        "sets": summary(latest),
-        "history": [dict(scored=record["scored"], findings=summary(record)["tuning"]["findings"],
-                         precision_percent=summary(record)["tuning"]["precision_percent"]) for record in records],
+        "sets": sets,
+        "history": history,
     }
 
 

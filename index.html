@@ -5,36 +5,59 @@ layout: default
 {% assign t = b.sets.tuning %}
 {% assign h = b.sets["held-out"] %}
 <p class="label kicker">Overview</p>
+{% if h.findings > 0 %}
+<h1>{{ h.findings }} findings on {{ h.repos }} repositories the checks were never tuned against: {{ h.precision_percent }}% true.</h1>
+<p class="lede">The latest benchmark of stillopen's deterministic checks. On the {{ t.repos }} repositories they were fixed against, {{ t.precision_percent }}% of findings are true; on {{ h.repos }} held out from that work, {{ h.precision_percent }}%. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
+{% else %}
 <h1>{{ t.findings }} findings on {{ t.repos }} repositories, {{ t.precision_percent }}% true.</h1>
-<p class="lede">The latest benchmark of stillopen's deterministic checks, run {{ b.scored | date: "%-d %B %Y" }}. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
+<p class="lede">The latest benchmark of stillopen's deterministic checks. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
+{% endif %}
 
 <div class="grid">
-  <section class="panel span-7" aria-labelledby="tuning">
-    <div class="panel-head"><span class="label" id="tuning">Tuning set</span><span class="label">{{ t.repos }} repositories</span></div>
-    <p class="big">{{ t.precision_percent }}<small>% true</small></p>
-    <div class="ticks" aria-hidden="true">{% for i in (1..t.true) %}<i class="true"></i>{% endfor %}{% for i in (1..t.false) %}<i class="false"></i>{% endfor %}{% if t.unlabelled > 0 %}{% for i in (1..t.unlabelled) %}<i></i>{% endfor %}{% endif %}</div>
-    <div class="legend">
-      <span><i class="sw" style="background: var(--ink)"></i>True<b>{{ t.true }}</b></span>
-      <span><i class="sw" style="background: var(--hot)"></i>False<b>{{ t.false }}</b></span>
-      <span><i class="sw" style="background: var(--line)"></i>Not labelled<b>{{ t.unlabelled }}</b></span>
-    </div>
-    <p class="note">The checks were fixed against these repositories, so this precision is optimistic.</p>
-  </section>
-
-  <section class="panel span-5" aria-labelledby="heldout">
+  <section class="panel span-7" aria-labelledby="heldout">
     <div class="panel-head"><span class="label" id="heldout">Held-out set</span><span class="label">{{ b.held_out_repos }} repositories</span></div>
     {% if h.findings > 0 %}
     <p class="big">{{ h.precision_percent }}<small>% true</small></p>
-    <dl class="facts"><dt>Findings</dt><dd>{{ h.findings }}</dd><dt>True</dt><dd>{{ h.true }}</dd><dt>False</dt><dd>{{ h.false }}</dd></dl>
+    <div class="ticks" aria-hidden="true">{% if h.true > 0 %}{% for i in (1..h.true) %}<i class="true"></i>{% endfor %}{% endif %}{% if h.false > 0 %}{% for i in (1..h.false) %}<i class="false"></i>{% endfor %}{% endif %}{% if h.unlabelled > 0 %}{% for i in (1..h.unlabelled) %}<i></i>{% endfor %}{% endif %}</div>
+    <div class="legend">
+      <span><i class="sw" style="background: var(--ink)"></i>True<b>{{ h.true }}</b></span>
+      <span><i class="sw" style="background: var(--hot)"></i>False<b>{{ h.false }}</b></span>
+      <span><i class="sw" style="background: var(--line)"></i>Not labelled<b>{{ h.unlabelled }}</b></span>
+    </div>
+    <p class="note">Public repositories pinned before any of these numbers were seen, and labelled before any check was changed. This is the honest estimate.</p>
     {% else %}
     <p class="big">&ndash;</p>
-    <dl class="facts">
-      <dt>Status</dt><dd>Pinned, not yet run or labelled</dd>
-      <dt>Rule</dt><dd>Labelled before any further check change, and never tuned against</dd>
-    </dl>
+    <p class="note">Pinned, not yet run or labelled.</p>
     {% endif %}
   </section>
+
+  <section class="panel span-5" aria-labelledby="tuning">
+    <div class="panel-head"><span class="label" id="tuning">Tuning set</span><span class="label">{{ t.repos }} repositories</span></div>
+    <p class="big">{{ t.precision_percent }}<small>% true</small></p>
+    <dl class="facts">
+      <dt>Findings</dt><dd>{{ t.findings }}</dd>
+      <dt>True</dt><dd>{{ t.true }}</dd>
+      <dt>False</dt><dd>{{ t.false }}</dd>
+    </dl>
+    <p class="note">The checks were fixed against these repositories, so this precision is optimistic.</p>
+  </section>
 </div>
+
+{% if h.checks and h.checks.size > 0 %}
+<div class="grid">
+  <section class="panel span-12" aria-labelledby="bycheck">
+    <div class="panel-head"><span class="label" id="bycheck">Held-out set, by check</span><span class="label">{{ h.checks.size }} checks reported</span></div>
+    <table>
+      <thead><tr><th>Check</th><th>Findings</th><th>True</th><th>False</th><th>Precision</th></tr></thead>
+      <tbody>
+      {% for c in h.checks %}
+        <tr><td class="mono"><a href="https://github.com/{{ site.repository }}/blob/main/skills/stillopen/checks/{{ c.check }}.md">{{ c.check }}</a></td><td>{{ c.findings }}</td><td>{{ c.true }}</td><td>{{ c.false }}</td><td>{{ c.precision_percent }}%</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endif %}
 
 <div class="grid">
   <section class="panel span-8" aria-labelledby="posts">
@@ -49,10 +72,10 @@ layout: default
   <section class="panel span-4" aria-labelledby="runs">
     <div class="panel-head"><span class="label" id="runs">Recorded runs</span></div>
     <table>
-      <thead><tr><th>Date</th><th>Findings</th><th>True</th></tr></thead>
+      <thead><tr><th>Set</th><th>Findings</th><th>True</th></tr></thead>
       <tbody>
       {% for run in b.history %}
-        <tr><td class="mono">{{ run.scored | date: "%-d %b" }}</td><td>{{ run.findings }}</td><td>{{ run.precision_percent }}%</td></tr>
+        <tr><td class="mono">{{ run.set }}</td><td>{{ run.findings }}</td><td>{{ run.precision_percent }}%</td></tr>
       {% endfor %}
       </tbody>
     </table>
