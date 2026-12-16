@@ -7,7 +7,7 @@ layout: default
 <p class="label kicker">Overview</p>
 {% if h.findings > 0 %}
 <h1>{{ h.findings }} findings on {{ h.repos }} repositories the checks were never tuned against: {{ h.precision_percent }}% true.</h1>
-<p class="lede">The last held-out measurement of stillopen's deterministic checks, taken before any fix used those repositories. On the {{ t.repos }} repositories the checks have since been fixed against, {{ t.precision_percent }}% of findings are true. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
+<p class="lede">The latest held-out measurement of stillopen's deterministic checks, taken before any fix used those repositories. On the {{ t.repos }} repositories the checks have been fixed against, {{ t.precision_percent }}% of findings are true. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
 {% else %}
 <h1>{{ t.findings }} findings on {{ t.repos }} repositories, {{ t.precision_percent }}% true.</h1>
 <p class="lede">The latest benchmark of stillopen's deterministic checks. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
@@ -24,7 +24,7 @@ layout: default
       <span><i class="sw" style="background: var(--hot)"></i>False<b>{{ h.false }}</b></span>
       <span><i class="sw" style="background: var(--line)"></i>Not labelled<b>{{ h.unlabelled }}</b></span>
     </div>
-    <p class="note">Public repositories pinned before any of these numbers were seen, and labelled before any check was changed. This is the honest estimate. Fixes have since been made against these repositories, so they moved to the tuning set; the next estimate needs a new held-out set.</p>
+    <p class="note">Public repositories pinned before any of these numbers were seen, run once, and labelled before any check was changed. One of them, a collection of about 40 near-identical template apps, produced half the findings: <a href="{{ '/2026/12/second-held-out-set/' | relative_url }}">the write-up</a> gives the figure without it and splits it by check.</p>
     {% else %}
     <p class="big">&ndash;</p>
     <p class="note">Pinned, not yet run or labelled.</p>
@@ -39,7 +39,7 @@ layout: default
       <dt>True</dt><dd>{{ t.true }}</dd>
       <dt>False</dt><dd>{{ t.false }}</dd>
     </dl>
-    <p class="note">Every repository the checks have been fixed against, the 13 former held-out ones included, so this precision is optimistic.</p>
+    <p class="note">Every repository the checks have been fixed against, the first held-out set's 13 included. It scores below the held-out set because a third of its findings come from the three route checks, the weakest.</p>
   </section>
 </div>
 

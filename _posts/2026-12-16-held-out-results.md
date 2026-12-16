@@ -74,3 +74,5 @@ Three of the causes above were fixed the same day, and measured on all 37 reposi
 - **Logging helpers.** What a project's own `log()` reaches, such as a post to a chat webhook, no longer counts as a GET changing data. The live scan still treats it as a write.
 
 On the 13 repositories above, findings went from 404 to 353: 51 false positives gone and every true positive still reported. Those repositories have now been used to make fixes, so by the rule above they joined the tuning set, and this post's 30.9% stays the honest held-out figure until a new held-out set is measured.
+
+That second set has now been measured: [A second held-out set](/2026/12/second-held-out-set/).
