@@ -4,10 +4,11 @@ layout: default
 {% assign b = site.data.benchmark %}
 {% assign t = b.sets.tuning %}
 {% assign h = b.sets["held-out"] %}
+{% assign p = b.held_out_pooled %}
 <p class="label kicker">Overview</p>
 {% if h.findings > 0 %}
 <h1>{{ h.findings }} findings on {{ h.repos }} repositories the checks were never tuned against: {{ h.precision_percent }}% true.</h1>
-<p class="lede">The latest held-out measurement of stillopen's deterministic checks, taken before any fix used those repositories. On the {{ t.repos }} repositories the checks have been fixed against, {{ t.precision_percent }}% of findings are true. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
+<p class="lede">The latest held-out measurement of stillopen's deterministic checks, taken before any fix used those repositories. Across all {{ p.sets }} held-out sets so far, {{ p.true }} of {{ p.findings }} findings ({{ p.precision_percent }}%) were true. On the {{ t.repos }} repositories the checks have been fixed against, {{ t.precision_percent }}% are. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
 {% else %}
 <h1>{{ t.findings }} findings on {{ t.repos }} repositories, {{ t.precision_percent }}% true.</h1>
 <p class="lede">The latest benchmark of stillopen's deterministic checks. Every verdict so far is a draft by Claude: {{ b.confirmed }} of {{ b.labels }} have been confirmed by a person.</p>
@@ -24,7 +25,7 @@ layout: default
       <span><i class="sw" style="background: var(--hot)"></i>False<b>{{ h.false }}</b></span>
       <span><i class="sw" style="background: var(--line)"></i>Not labelled<b>{{ h.unlabelled }}</b></span>
     </div>
-    <p class="note">Public repositories pinned before any of these numbers were seen, run once, and labelled before any check was changed. One of them, a collection of about 40 near-identical template apps, produced half the findings: <a href="{{ '/2026/12/second-held-out-set/' | relative_url }}">the write-up</a> gives the figure without it and splits it by check. Fixes have since been made against these repositories, so they moved to the tuning set; the next estimate needs a third held-out set.</p>
+    <p class="note">Public repositories pinned before any of these numbers were seen, run once, and labelled before any check was changed. Each set is measured once. The three so far gave 30.9%, 65.6% and 21.6%: which repositories are in a set has moved the figure more than any fix, so the sets added up are the better estimate. <a href="{{ '/2026/12/third-held-out-set/' | relative_url }}">The write-up</a> splits the latest by check.</p>
     {% else %}
     <p class="big">&ndash;</p>
     <p class="note">Pinned, not yet run or labelled.</p>
@@ -39,7 +40,7 @@ layout: default
       <dt>True</dt><dd>{{ t.true }}</dd>
       <dt>False</dt><dd>{{ t.false }}</dd>
     </dl>
-    <p class="note">Every repository the checks have been fixed against, both held-out sets included. It scores below the held-out figure because a fifth of its findings come from the three route checks, 12% of them true; the other checks' findings are 75% true.</p>
+    <p class="note">Every repository the checks have been fixed against, the first two held-out sets included, so this precision is optimistic.</p>
   </section>
 </div>
 

@@ -3,8 +3,8 @@
     python3 scripts/benchmark_data.py --bench ../stillopen-bench
 
 It reads history.jsonl (one line for each run scored with `bench_checks.py score --record`) and corpus.json, and
-keeps aggregates only: counts per set, precision, how many labels there are and how many a person confirmed. No
-repository, file, finding or verdict leaves the benchmark folder.
+keeps aggregates only: counts per set, precision, every held-out set added up, how many labels there are and
+how many a person confirmed. No repository, file, finding or verdict leaves the benchmark folder.
 """
 import argparse
 import json
@@ -54,14 +54,20 @@ def build(bench):
         for name, counts in summary(record).items():
             if counts["repos"]:
                 rows[(record.get("run"), name)] = dict(scored=record["scored"], set=name, findings=counts["findings"],
+                                                       true=counts["true"], false=counts["false"],
                                                        precision_percent=counts["precision_percent"])
     history = sorted(rows.values(), key=lambda row: row["scored"])
+    # Every held-out set is run once, so its rows added up are every held-out measurement made so far.
+    held_out = [row for row in history if row["set"] == "held-out"]
+    pooled = {key: sum(row[key] for row in held_out) for key in ("findings", "true", "false")}
+    pooled.update(sets=len(held_out), precision_percent=percent(pooled))
     return {
         "scored": latest["scored"],
         "labels": int(latest.get("labels") or 0),
         "confirmed": int(latest.get("confirmed") or 0),
         "held_out_repos": sum(1 for repo in corpus if repo.get("set") == "held-out"),
         "sets": sets,
+        "held_out_pooled": pooled,
         "history": history,
     }
 

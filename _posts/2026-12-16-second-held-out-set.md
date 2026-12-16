@@ -100,3 +100,5 @@ On these 15 repositories, findings went from 649 to 625: 24 false positives gone
 The single-user apps were left as they are. The local build behind 12 of those findings answers requests from any origin, so a web page open in the user's browser can reach its routes, and a way to declare an app single-user would hide that.
 
 By the rule above, these 15 repositories have joined the tuning set, now 52 repositories at 61.4%, and this post's 65.6% stays the honest held-out figure until a third set is measured.
+
+That third set has now been measured, and the three are read together: [A third held-out set](/2026/12/third-held-out-set/).

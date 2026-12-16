@@ -1,113 +1,110 @@
 {
  "confirmed": 0,
- "held_out_repos": 0,
+ "held_out_pooled": {
+  "false": 730,
+  "findings": 1344,
+  "precision_percent": "45.7",
+  "sets": 3,
+  "true": 614
+ },
+ "held_out_repos": 15,
  "history": [
   {
+   "false": 10,
    "findings": 143,
    "precision_percent": "93.0",
    "scored": "2026-12-15T14:00:37Z",
-   "set": "tuning"
+   "set": "tuning",
+   "true": 133
   },
   {
+   "false": 279,
    "findings": 404,
    "precision_percent": "30.9",
    "scored": "2026-12-16T01:37:59Z",
-   "set": "held-out"
+   "set": "held-out",
+   "true": 125
   },
   {
+   "false": 35,
    "findings": 182,
    "precision_percent": "80.8",
    "scored": "2026-12-16T01:38:15Z",
-   "set": "tuning"
+   "set": "tuning",
+   "true": 147
   },
   {
+   "false": 263,
    "findings": 535,
    "precision_percent": "50.8",
    "scored": "2026-12-16T02:15:33Z",
-   "set": "tuning"
+   "set": "tuning",
+   "true": 272
   },
   {
+   "false": 241,
    "findings": 515,
    "precision_percent": "53.2",
    "scored": "2026-12-16T03:11:45Z",
-   "set": "tuning"
+   "set": "tuning",
+   "true": 274
   },
   {
+   "false": 223,
    "findings": 649,
    "precision_percent": "65.6",
    "scored": "2026-12-16T03:17:45Z",
-   "set": "held-out"
+   "set": "held-out",
+   "true": 426
   },
   {
+   "false": 440,
    "findings": 1140,
    "precision_percent": "61.4",
    "scored": "2026-12-16T05:04:50Z",
-   "set": "tuning"
+   "set": "tuning",
+   "true": 700
+  },
+  {
+   "false": 228,
+   "findings": 291,
+   "precision_percent": "21.6",
+   "scored": "2026-12-16T06:08:27Z",
+   "set": "held-out",
+   "true": 63
   }
  ],
- "labels": 1379,
- "scored": "2026-12-16T05:04:50Z",
+ "labels": 1670,
+ "scored": "2026-12-16T06:08:27Z",
  "sets": {
   "held-out": {
    "checks": [
     {
      "check": "CFG-004",
-     "false": 78,
-     "findings": 199,
-     "precision_percent": "60.8",
-     "true": 121,
-     "unlabelled": 0
-    },
-    {
-     "check": "SEC-004",
-     "false": 8,
-     "findings": 104,
-     "precision_percent": "92.3",
-     "true": 96,
+     "false": 51,
+     "findings": 84,
+     "precision_percent": "39.3",
+     "true": 33,
      "unlabelled": 0
     },
     {
      "check": "APP-003",
-     "false": 72,
-     "findings": 74,
-     "precision_percent": "2.7",
+     "false": 65,
+     "findings": 67,
+     "precision_percent": "3.0",
      "true": 2,
      "unlabelled": 0
     },
     {
-     "check": "CI-003",
-     "false": 7,
-     "findings": 51,
-     "precision_percent": "86.3",
-     "true": 44,
-     "unlabelled": 0
-    },
-    {
-     "check": "AUTH-003",
-     "false": 0,
-     "findings": 43,
-     "precision_percent": "100.0",
-     "true": 43,
-     "unlabelled": 0
-    },
-    {
-     "check": "PAY-002",
-     "false": 0,
-     "findings": 41,
-     "precision_percent": "100.0",
-     "true": 41,
-     "unlabelled": 0
-    },
-    {
-     "check": "WH-003",
-     "false": 1,
-     "findings": 41,
-     "precision_percent": "97.6",
-     "true": 40,
-     "unlabelled": 0
-    },
-    {
      "check": "AUTH-008",
+     "false": 30,
+     "findings": 36,
+     "precision_percent": "16.7",
+     "true": 6,
+     "unlabelled": 0
+    },
+    {
+     "check": "DB-001",
      "false": 29,
      "findings": 29,
      "precision_percent": "0.0",
@@ -115,31 +112,23 @@
      "unlabelled": 0
     },
     {
-     "check": "SEC-002",
-     "false": 0,
-     "findings": 17,
-     "precision_percent": "100.0",
-     "true": 17,
+     "check": "DB-005",
+     "false": 28,
+     "findings": 28,
+     "precision_percent": "0.0",
+     "true": 0,
      "unlabelled": 0
     },
     {
-     "check": "AB-001",
-     "false": 4,
-     "findings": 7,
-     "precision_percent": "42.9",
-     "true": 3,
+     "check": "PAY-011",
+     "false": 6,
+     "findings": 6,
+     "precision_percent": "0.0",
+     "true": 0,
      "unlabelled": 0
     },
     {
-     "check": "AB-003",
-     "false": 3,
-     "findings": 7,
-     "precision_percent": "57.1",
-     "true": 4,
-     "unlabelled": 0
-    },
-    {
-     "check": "AB-005",
+     "check": "CI-003",
      "false": 0,
      "findings": 5,
      "precision_percent": "100.0",
@@ -147,23 +136,15 @@
      "unlabelled": 0
     },
     {
-     "check": "AUTH-006",
-     "false": 1,
+     "check": "SEC-004",
+     "false": 2,
      "findings": 5,
-     "precision_percent": "80.0",
-     "true": 4,
+     "precision_percent": "60.0",
+     "true": 3,
      "unlabelled": 0
     },
     {
-     "check": "PAY-011",
-     "false": 3,
-     "findings": 4,
-     "precision_percent": "25.0",
-     "true": 1,
-     "unlabelled": 0
-    },
-    {
-     "check": "PW-011",
+     "check": "AB-001",
      "false": 1,
      "findings": 4,
      "precision_percent": "75.0",
@@ -171,63 +152,71 @@
      "unlabelled": 0
     },
     {
-     "check": "WH-001",
-     "false": 3,
-     "findings": 3,
-     "precision_percent": "0.0",
-     "true": 0,
-     "unlabelled": 0
-    },
-    {
-     "check": "WH-005",
-     "false": 3,
-     "findings": 3,
-     "precision_percent": "0.0",
-     "true": 0,
-     "unlabelled": 0
-    },
-    {
-     "check": "PAY-001",
+     "check": "AB-003",
      "false": 1,
-     "findings": 2,
-     "precision_percent": "50.0",
-     "true": 1,
-     "unlabelled": 0
-    },
-    {
-     "check": "PAY-003",
-     "false": 2,
-     "findings": 2,
-     "precision_percent": "0.0",
-     "true": 0,
-     "unlabelled": 0
-    },
-    {
-     "check": "SEC-001",
-     "false": 2,
-     "findings": 2,
-     "precision_percent": "0.0",
-     "true": 0,
-     "unlabelled": 0
-    },
-    {
-     "check": "WH-002",
-     "false": 2,
-     "findings": 2,
-     "precision_percent": "0.0",
-     "true": 0,
-     "unlabelled": 0
-    },
-    {
-     "check": "WH-004",
-     "false": 1,
-     "findings": 2,
-     "precision_percent": "50.0",
-     "true": 1,
+     "findings": 4,
+     "precision_percent": "75.0",
+     "true": 3,
      "unlabelled": 0
     },
     {
      "check": "AUTH-001",
+     "false": 3,
+     "findings": 4,
+     "precision_percent": "25.0",
+     "true": 1,
+     "unlabelled": 0
+    },
+    {
+     "check": "AUTH-003",
+     "false": 0,
+     "findings": 3,
+     "precision_percent": "100.0",
+     "true": 3,
+     "unlabelled": 0
+    },
+    {
+     "check": "PW-011",
+     "false": 3,
+     "findings": 3,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
+     "check": "CFG-003",
+     "false": 2,
+     "findings": 2,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
+     "check": "DB-003",
+     "false": 2,
+     "findings": 2,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
+     "check": "WH-003",
+     "false": 1,
+     "findings": 2,
+     "precision_percent": "50.0",
+     "true": 1,
+     "unlabelled": 0
+    },
+    {
+     "check": "WH-004",
+     "false": 0,
+     "findings": 2,
+     "precision_percent": "100.0",
+     "true": 2,
+     "unlabelled": 0
+    },
+    {
+     "check": "AUTH-005",
      "false": 1,
      "findings": 1,
      "precision_percent": "0.0",
@@ -235,7 +224,31 @@
      "unlabelled": 0
     },
     {
-     "check": "CFG-001",
+     "check": "AUTH-006",
+     "false": 1,
+     "findings": 1,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
+     "check": "PAY-001",
+     "false": 0,
+     "findings": 1,
+     "precision_percent": "100.0",
+     "true": 1,
+     "unlabelled": 0
+    },
+    {
+     "check": "PAY-003",
+     "false": 1,
+     "findings": 1,
+     "precision_percent": "0.0",
+     "true": 0,
+     "unlabelled": 0
+    },
+    {
+     "check": "WH-001",
      "false": 1,
      "findings": 1,
      "precision_percent": "0.0",
@@ -243,12 +256,12 @@
      "unlabelled": 0
     }
    ],
-   "false": 223,
-   "findings": 649,
-   "precision_percent": "65.6",
-   "repos": 15,
-   "scored": "2026-12-16T03:17:45Z",
-   "true": 426,
+   "false": 228,
+   "findings": 291,
+   "precision_percent": "21.6",
+   "repos": 14,
+   "scored": "2026-12-16T06:08:27Z",
+   "true": 63,
    "unlabelled": 0
   },
   "tuning": {
