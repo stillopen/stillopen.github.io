@@ -67,3 +67,17 @@ These are mostly new causes, and most of them sit in two repositories.
 ## How the verdicts were made
 
 The 323 verdicts were drafted by Claude in eight parallel batches, each finding judged against its check's own document and the code at the pinned commit. The flaws headed for disclosure were read in the code a second time. None of the verdicts has been confirmed by a person yet.
+
+## Update, 17 December: the guard fixes
+
+The largest cause above, a route guarded by a secret the checks did not see, was fixed the next day across three checks:
+
+- **A shared secret gate.** APP-003 and CFG-004 now leave out code that runs only after the request has shown a secret in a header, such as a scheduler's `Authorization: Bearer CRON_SECRET`. The check has to come first, in the same function or the block holding the code, and stop the request when the secret is missing or wrong. It may be written inline, kept in a helper's answer (`if (denied) return denied`), thrown by a helper, or made by a wrapper the route is passed to. A check that only runs in production, sits in another branch, or leaves on a match still counts as no check.
+- **Further along the handler's calls.** AUTH-008 now follows the handler's own calls three steps, not one, to find a check of the caller. It will not step into a function given a user id from the request, so a route that trusts a client-supplied id is still reported.
+- **Routes that only refuse.** A handler whose one statement answers a fixed 401, 403, 404, 405 or 410 is no longer reported, judged by the code that builds the answer.
+
+The first version was too loose in two ways. A CAPTCHA check and a sign-in wrapper read as secret checks, and the deeper AUTH-008 search trusted a function given a user id from the request. Seven true positives were lost on the tuning set. Requiring a real secret on one side and the request's credential header on the other, and not stepping into such a function, brought six of them back.
+
+On these 15 repositories, findings went from 323 to 241: 82 false positives gone and all 58 true positives kept. On the tuning set, 63 false positives went and one true positive was lost: a cron route's own error reply, which only the holder of the secret sees. The public route that passes that error on is still reported.
+
+The Cloudflare D1 migrations, the get-or-create helper and the ignored flag are still to fix. By the rule above, these repositories have joined the tuning set, now 81 repositories at 51.7%. This post's 18.0%, and 40.3% across the four sets, stay the honest held-out figures until a fifth set is measured.
