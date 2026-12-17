@@ -25,7 +25,7 @@ layout: default
       <span><i class="sw" style="background: var(--hot)"></i>False<b>{{ h.false }}</b></span>
       <span><i class="sw" style="background: var(--line)"></i>Not labelled<b>{{ h.unlabelled }}</b></span>
     </div>
-    <p class="note">Public repositories pinned before any of these numbers were seen, run once, and labelled before any check was changed. Each set is measured once. The four so far gave 30.9%, 65.6%, 21.6% and 18.0%: which repositories are in a set has moved the figure more than any fix, so the sets added up are the better estimate. <a href="{{ '/2026/12/fourth-held-out-set/' | relative_url }}">The write-up</a> splits the latest by check. Fixes have since been made against all four sets, so the next estimate needs a fifth.</p>
+    <p class="note">Public repositories pinned before any of these numbers were seen, run once, and labelled before any check was changed. Each set is measured once. The five so far gave 30.9%, 65.6%, 21.6%, 18.0% and 38.8%: which repositories are in a set has moved the figure more than any fix, so the sets added up are the better estimate. <a href="{{ '/2026/12/fifth-held-out-set/' | relative_url }}">The write-up</a> splits the latest by check. No check has changed since this set was run.</p>
     {% else %}
     <p class="big">&ndash;</p>
     <p class="note">Pinned, not yet run or labelled.</p>
@@ -40,7 +40,7 @@ layout: default
       <dt>True</dt><dd>{{ t.true }}</dd>
       <dt>False</dt><dd>{{ t.false }}</dd>
     </dl>
-    <p class="note">Every repository the checks have been fixed against, all four held-out sets included, so this precision is optimistic.</p>
+    <p class="note">Every repository the checks have been fixed against, the first four held-out sets included, so this precision is optimistic.</p>
   </section>
 </div>
 
