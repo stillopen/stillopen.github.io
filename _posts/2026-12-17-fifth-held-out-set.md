@@ -83,3 +83,18 @@ These are mostly new causes again, and more than half of the false positives are
 ## How the verdicts were made
 
 The 261 verdicts were drafted by Claude in seven parallel batches. Each finding was judged against its check's own document and the code at the pinned commit. The most serious flaws were read in the code a second time. None of the verdicts has been confirmed by a person yet. On Windows, one repository holds two interface files whose names differ only in case, so its clone counted as changed. Neither file holds anything a check reads.
+
+## Update, 17 December: the set 5 fixes
+
+The causes above were fixed the same day, apart from one:
+
+- **Migration folders in the order they ran.** A project can keep migrations in more than one folder. The checks replayed them in path order, so a lockdown script in `scripts/migrations` ran before the `supabase/migrations` it locks down, when nothing it names existed yet. Now a folder that names tables or functions only another folder creates runs after it, and a folder whose name says it was replaced (`legacy-migrations`) runs first. The lockdown's loop, which picks its functions by name and grants them back to the service role, is now read as well.
+- **A migration PostgreSQL refuses.** A file in `supabase/migrations` holding a function PostgreSQL would refuse is left out, since the Supabase CLI applies each file in one transaction and none of it is made.
+- **A use recorded by a database function.** APP-003 already left out an update that only stamps when an API key was last used. It now does the same for a database function called through `rpc` whose body only stamps the time and raises a count of uses.
+- **Smaller ones.** SEC-004 reports two secrets on one line as one finding, and no longer reports a public build-time key held in a const first. CI-003 no longer reports actions in steps turned off with `if: false`.
+
+On these 15 repositories, findings went from 261 to 219: 54 false positives gone and all 101 true positives kept. Running the lockdown script in its real place also showed what replaying it first had hidden. In the largest repository, 13 policies are always true for anyone, and 6 of them are real flaws: forged token transfers and prices, execution logs anyone can write, and a table anyone can read and change. They are now labelled. The 81 earlier tuning repositories kept every true positive they had.
+
+The cause left alone is CFG-004's catch blocks that can only see a library's own text. All of them were judgement calls, and telling them apart needs a reading of what each try can throw. That reading would risk the common true positive, a database error thrown on to the catch.
+
+By the rule above, these repositories have joined the tuning set, now 96 repositories at 53.8%. This post's 38.8%, and 40.1% across five sets, stay the honest held-out figures until a sixth set is measured.
