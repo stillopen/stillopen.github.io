@@ -96,10 +96,18 @@
    "scored": "2026-12-17T01:10:01Z",
    "set": "tuning",
    "true": 820
+  },
+  {
+   "false": 731,
+   "findings": 1551,
+   "precision_percent": "52.9",
+   "scored": "2026-12-17T02:12:57Z",
+   "set": "tuning",
+   "true": 820
   }
  ],
  "labels": 1993,
- "scored": "2026-12-17T01:10:01Z",
+ "scored": "2026-12-17T02:12:57Z",
  "sets": {
   "held-out": {
    "checks": [
@@ -347,14 +355,6 @@
      "unlabelled": 0
     },
     {
-     "check": "DB-001",
-     "false": 62,
-     "findings": 65,
-     "precision_percent": "4.6",
-     "true": 3,
-     "unlabelled": 0
-    },
-    {
      "check": "AB-003",
      "false": 28,
      "findings": 64,
@@ -400,6 +400,14 @@
      "findings": 30,
      "precision_percent": "66.7",
      "true": 20,
+     "unlabelled": 0
+    },
+    {
+     "check": "DB-001",
+     "false": 26,
+     "findings": 29,
+     "precision_percent": "10.3",
+     "true": 3,
      "unlabelled": 0
     },
     {
@@ -571,11 +579,11 @@
      "unlabelled": 0
     }
    ],
-   "false": 767,
-   "findings": 1587,
-   "precision_percent": "51.7",
+   "false": 731,
+   "findings": 1551,
+   "precision_percent": "52.9",
    "repos": 81,
-   "scored": "2026-12-17T01:10:01Z",
+   "scored": "2026-12-17T02:12:57Z",
    "true": 820,
    "unlabelled": 0
   }
