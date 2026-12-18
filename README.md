@@ -11,3 +11,17 @@ python3 scripts/benchmark_data.py --bench ../stillopen-bench
 ```
 
 It writes aggregate counts only: no repository, file, finding or verdict leaves the private benchmark folder.
+
+The coverage page (`/coverage/`) reads `_data/coverage.json`. After the stillopen repository's `tools/attack_layer.py` writes a new `docs/attack-layer.json`, refresh it with:
+
+```
+python3 scripts/coverage_data.py --stillopen ../stillopen
+```
+
+The "Try it" page (`/try/`) runs stillopen in the browser on Pyodide: `assets/try/stillopen.zip` (the skill folder) and `assets/try/demo.zip` (the demo app) come from this site, and Pyodide from jsDelivr at the version `assets/try/worker.mjs` pins. After a stillopen release, rebuild the zips with:
+
+```
+python3 scripts/try_bundle.py --stillopen ../stillopen
+```
+
+To move to a new Pyodide, change its address in `assets/try/worker.mjs` and `PYODIDE` in `scripts/try_bundle.py` together; the script stops when they differ.

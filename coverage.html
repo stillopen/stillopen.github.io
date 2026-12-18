@@ -1,0 +1,35 @@
+---
+layout: default
+title: Coverage
+permalink: /coverage/
+description: The MITRE ATT&CK techniques stillopen's Sigma rules look for, under the tactics ATT&CK lists them.
+---
+{% assign c = site.data.coverage %}
+{% capture navigator %}https://mitre-attack.github.io/attack-navigator/#layerURL=https%3A%2F%2Fraw.githubusercontent.com%2F{{ site.repository | replace: "/", "%2F" }}%2Fmain%2Fdocs%2Fattack-layer.json{% endcapture %}
+<p class="label kicker">Coverage</p>
+<h1>{{ c.rules }} of {{ c.all_rules }} Sigma rules look for {{ c.techniques }} ATT&amp;CK techniques.</h1>
+<p class="lede">The MITRE ATT&amp;CK Enterprise matrix, version {{ c.attack_version }}, as stillopen's hunt pack and check rules cover it. A technique sits under every tactic ATT&amp;CK lists it under. Its shade and number are how many rules look for it, its {{ c.subtechniques }} sub-techniques included; open one to see them and the rules. Command and control happens inside networks these logs do not see.</p>
+<p class="heat-links"><a class="link" href="{{ navigator | strip }}">Open in ATT&amp;CK Navigator &rarr;</a> <a class="link" href="https://github.com/{{ site.repository }}/blob/main/docs/attack-layer.json">The layer file</a> <a class="link" href="https://github.com/{{ site.repository }}/blob/main/docs/detections.md">Every rule</a></p>
+
+<div class="heat">
+{% for t in c.tactics %}
+  <section class="heat-col" aria-label="{{ t.name }}, {{ t.rules }} rules">
+    <header><span class="label">{{ t.name }}</span><b>{{ t.rules }}</b></header>
+    {% if t.techniques.size == 0 %}<p class="heat-none">No rules</p>{% endif %}
+    {% for x in t.techniques %}
+    <details class="heat-cell s{{ x.shade }}">
+      <summary><span class="mono">{{ x.id }}</span><b>{{ x.score }}</b><span class="nm">{{ x.name }}</span></summary>
+      <div class="more">
+        <a class="link" href="{{ x.url }}">attack.mitre.org &rarr;</a>
+        {% if x.subs.size > 0 %}
+        <p class="label">Sub-techniques</p>
+        <ul>{% for s in x.subs %}<li><a href="{{ s.url }}">{{ s.id }}</a> {{ s.name }} <span class="dim">({{ s.score }})</span></li>{% endfor %}</ul>
+        {% endif %}
+        <p class="label">Rules</p>
+        <ul>{% for r in x.rules %}<li><span class="mono">{{ r.key }}</span> {{ r.title }}</li>{% endfor %}</ul>
+      </div>
+    </details>
+    {% endfor %}
+  </section>
+{% endfor %}
+</div>

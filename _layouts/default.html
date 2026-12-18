@@ -25,6 +25,8 @@
     <div class="bar-right">
       <nav class="seg" aria-label="Site">
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overview</a>
+        <a href="{{ '/coverage/' | relative_url }}"{% if page.url == '/coverage/' %} aria-current="page"{% endif %}>Coverage</a>
+        <a href="{{ '/try/' | relative_url }}"{% if page.url == '/try/' %} aria-current="page"{% endif %}>Try it</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/disclosure/' | relative_url }}"{% if page.url == '/disclosure/' %} aria-current="page"{% endif %}>Disclosure</a>
       </nav>

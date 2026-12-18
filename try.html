@@ -1,0 +1,25 @@
+---
+layout: default
+title: Try it
+permalink: /try/
+description: Run stillopen's code checks on a project folder in your browser. Nothing is uploaded.
+---
+{% assign t = site.data.try %}
+<p class="label kicker">Try it</p>
+<h1>Run the code checks in this tab. Nothing is uploaded.</h1>
+<p class="lede">Pick a project folder, or the demo app. stillopen {{ t.stillopen.version }} runs here on Python {{ t.pyodide.python }}, compiled to WebAssembly by <a href="https://pyodide.org">Pyodide</a>, and shows its report below. Your files stay in this page's memory and are never sent anywhere. stillopen comes from this site, and Python itself (Pyodide {{ t.pyodide.version }}, at that fixed version) from the <a href="https://www.jsdelivr.com">jsDelivr</a> CDN, which sees your address as any site you load from does, but not your files. About {{ t.download_mb }} MB the first time; your browser keeps a copy after that.</p>
+
+<div class="try-box" id="try-drop">
+  <div class="try-actions">
+    <button type="button" class="try-btn" id="try-pick">Choose a folder</button>
+    <button type="button" class="try-btn try-btn-quiet" id="try-demo">Use the demo app</button>
+    <span class="dim try-or">or drop a folder here</span>
+  </div>
+  <input type="file" id="try-folder" webkitdirectory directory multiple hidden>
+  <p class="try-status mono" id="try-status" role="status" aria-live="polite">Ready.</p>
+  <p class="try-note">The checks that read code, migrations and workflows run here. Reading provider settings, live probes and the log hunt need your accounts and the network, so they run only from <a href="https://github.com/{{ site.repository }}#quick-start">the command line or Claude Code</a>. Dependency, build and binary files, and files over 1 MB, are left out, as the command line leaves them out. The demo app is stillopen's own, with <a href="https://github.com/{{ site.repository }}/blob/main/demo/PLANTED.md">its flaws planted</a> on purpose.</p>
+</div>
+
+<div id="try-result" class="try-result"></div>
+
+<script src="{{ '/assets/try/try.js' | relative_url }}"></script>
