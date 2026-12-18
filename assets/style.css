@@ -104,7 +104,21 @@ table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 18px 0;
 th { font: 400 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim);
   text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 td { padding: 10px; border-bottom: 1px solid var(--line-soft); }
-th:not(:first-child), td:not(:first-child) { text-align: right; font-family: var(--mono); font-size: 13px; }
+th:not(:first-child), td:not(:first-child) { text-align: right; }
+td:not(:first-child) { font-family: var(--mono); font-size: 13px; }
+/* In a post the Markdown marks the number columns; the others read as text. */
+article.post th:not([style]), article.post td:not([style]) { text-align: left; }
+article.post td:not(:first-child):not([style]) { font-family: inherit; font-size: inherit; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+/* The layout wraps every table, so a wide one scrolls in place and the page keeps its width. */
+.table-wrap { overflow-x: auto; margin: 18px 0; }
+.table-wrap > table { margin: 0; }
+@media (max-width: 1000px) {
+  th, td { padding-left: 5px; padding-right: 5px; }
+}
+
+img { max-width: 100%; height: auto; }
 
 /* A post. */
 .post-head { margin-bottom: 36px; }
@@ -135,9 +149,22 @@ blockquote { margin: 20px 0; padding: 2px 18px; border-left: 2px solid var(--ink
   main { padding-top: 32px; }
   .topbar { padding: 10px 14px; }
   .rows .tag { display: none; }
+  .panel { padding: 18px 14px; }
+  th { letter-spacing: .02em; }
+  /* An id beside a text column stays on one line; a label in a table of numbers may wrap. */
+  tr:has(> td:nth-child(2):not([style])) > td:first-child { white-space: nowrap; }
+  /* On the narrowest phones the site links scroll in their own row. */
+  .bar-right, nav.seg { max-width: 100%; }
+  nav.seg { overflow-x: auto; scrollbar-width: none; }
+  .seg a { flex: none; white-space: nowrap; padding: 6px; }
+}
+@media (max-width: 400px) {
+  .panel { padding: 16px 10px; }
+  th { font-size: 10px; letter-spacing: 0; }
 }
 @media print {
   .topbar, .foot { display: none; }
+  .table-wrap { overflow: visible; }
   :root, :root[data-theme] { --bg: #fff; --panel: #fff; --ink: #0a0a0a; --mid: #333; --dim: #555; --line: #ddd; }
 }
 
