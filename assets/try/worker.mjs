@@ -48,14 +48,15 @@ json.dumps({"findings": len(report["findings"]), "in_sarif": len(kept), "lines":
 const HUNT = `
 import json, os
 import hunt
-from lib import hunt_rules, terminal
+from lib import hunt_rules, navigator, terminal
 
 config_path = "/config/hunt.config.json"
 config = hunt_rules.load_config(config_path) if os.path.exists(config_path) else hunt_rules.load_config()
 result = hunt.hunt("/logs", config=config)
 hunt.write_outputs(result, "/hout")
 json.dumps({"hits": len(result["hits"]), "events": result["summary"]["events"],
-            "text": terminal.render(result, "low", color=False)})
+            "text": terminal.render(result, "low", color=False),
+            "layer": json.dumps(navigator.layer(result), indent=1)})
 `;
 
 function clear(py) {
@@ -101,7 +102,8 @@ async function runHunt(py, message) {
     seconds: (performance.now() - started) / 1000,
     summary: summary,
     files: [["hunt.json", py.FS.readFile("/hout/hunt.json", {encoding: "utf8"}), "application/json"],
-            ["timeline.csv", py.FS.readFile("/hout/timeline.csv", {encoding: "utf8"}), "text/csv"]],
+            ["timeline.csv", py.FS.readFile("/hout/timeline.csv", {encoding: "utf8"}), "text/csv"],
+            ["hunt-layer.json", summary.layer, "application/json"]],
   });
 }
 
