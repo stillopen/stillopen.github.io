@@ -2,13 +2,23 @@
 layout: default
 title: Try it
 permalink: /try/
-description: Run stillopen's code checks on a project folder in your browser. Nothing is uploaded.
+description: Run stillopen's code checks on a project folder, or its log hunt on exported logs, in your browser. Nothing is uploaded.
 ---
 {% assign t = site.data.try %}
 <p class="label kicker">Try it</p>
-<h1>Run the code checks in this tab. Nothing is uploaded.</h1>
-<p class="lede">Pick a project folder, or the demo app. stillopen {{ t.stillopen.version }} runs here on Python {{ t.pyodide.python }}, compiled to WebAssembly by <a href="https://pyodide.org">Pyodide</a>, and shows its report below. Your files stay in this page's memory and are never sent anywhere. stillopen comes from this site, and Python itself (Pyodide {{ t.pyodide.version }}, at that fixed version) from the <a href="https://www.jsdelivr.com">jsDelivr</a> CDN, which sees your address as any site you load from does, but not your files. About {{ t.download_mb }} MB the first time; your browser keeps a copy after that.</p>
+<h1>Run the checks and the log hunt in this tab. Nothing is uploaded.</h1>
+<p class="lede">Pick a project folder, or log files you exported, or try either on the demo. stillopen {{ t.stillopen.version }} runs here on Python {{ t.pyodide.python }}, compiled to WebAssembly by <a href="https://pyodide.org">Pyodide</a>. About {{ t.download_mb }} MB the first time; your browser keeps a copy after that.</p>
 
+<dl class="facts try-facts">
+  <dt>Where your files go</dt>
+  <dd>Nowhere outside this tab. The page reads them into memory and hands them to a background worker in the same tab, which runs Python and stillopen. Nothing is uploaded: this site is static files on GitHub Pages, with no server to receive them and no analytics. The page downloads stillopen and the demo from this site, and Python (Pyodide {{ t.pyodide.version }}, at that fixed version) from the <a href="https://www.jsdelivr.com">jsDelivr</a> CDN. Both see your address, as any site you load does, but neither sees your files.</dd>
+  <dt>What is kept</dt>
+  <dd>Nothing. Your files and the results live in memory and are gone when you close or reload the tab; the page writes nothing to browser storage. Your browser caches Python and stillopen for next time, not your files. The report, findings, SARIF, hunt.json and timeline are saved only if you download them.</dd>
+  <dt>What runs</dt>
+  <dd>The code checks are static analysis: they read your code, database migrations and CI workflows as text and never run your project. The log hunt runs {{ t.hunt.rules }} Sigma rules over the logs you give it. The rest of stillopen needs your accounts or the network, so it runs only from <a href="https://github.com/{{ site.repository }}#quick-start">the command line or Claude Code</a>: the live probes against your running app, reading your providers' settings, and fetching your logs.</dd>
+</dl>
+
+<h2 class="try-h2">Check a project's code</h2>
 <div class="try-box" id="try-drop">
   <div class="try-actions">
     <button type="button" class="try-btn" id="try-pick">Choose a folder</button>
@@ -17,9 +27,25 @@ description: Run stillopen's code checks on a project folder in your browser. No
   </div>
   <input type="file" id="try-folder" webkitdirectory directory multiple hidden>
   <p class="try-status mono" id="try-status" role="status" aria-live="polite">Ready.</p>
-  <p class="try-note">The checks that read code, migrations and workflows run here. Reading provider settings, live probes and the log hunt need your accounts and the network, so they run only from <a href="https://github.com/{{ site.repository }}#quick-start">the command line or Claude Code</a>. Dependency, build and binary files, and files over 1 MB, are left out, as the command line leaves them out. The demo app is stillopen's own, with <a href="https://github.com/{{ site.repository }}/blob/main/demo/PLANTED.md">its flaws planted</a> on purpose.</p>
+  <p class="try-note">Dependency, build and binary files, and files over 1 MB, are left out, as the command line leaves them out. The demo app is stillopen's own, with <a href="https://github.com/{{ site.repository }}/blob/main/demo/PLANTED.md">its flaws planted</a> on purpose.</p>
 </div>
 
 <div id="try-result" class="try-result"></div>
+
+<h2 class="try-h2">Hunt your logs</h2>
+<div class="try-box" id="hunt-drop">
+  <div class="try-actions">
+    <button type="button" class="try-btn" id="hunt-pick">Choose log files</button>
+    <button type="button" class="try-btn try-btn-quiet" id="hunt-pick-folder">Choose a folder</button>
+    <button type="button" class="try-btn try-btn-quiet" id="hunt-demo">Use the demo logs</button>
+    <span class="dim try-or">or drop them here</span>
+  </div>
+  <input type="file" id="hunt-files" multiple hidden>
+  <input type="file" id="hunt-folder" webkitdirectory directory multiple hidden>
+  <p class="try-status mono" id="hunt-status" role="status" aria-live="polite">Ready.</p>
+  <p class="try-note">Supabase, Vercel, Stripe and GitHub exports, web server access logs and your app's JSON logs, each recognised by what it holds; <a href="https://github.com/{{ site.repository }}/blob/main/docs/hunt.md#getting-the-logs">how to export them</a>. Gzipped files are read too. Add a <code>hunt.config.json</code> to fill in the values some rules need, such as your team's addresses. The demo logs are three days of the demo app with <a href="https://github.com/{{ site.repository }}/blob/main/demo/PLANTED.md#planted-attacks-in-the-logs">{{ t.hunt.stories }} attacks planted</a> in them.</p>
+</div>
+
+<div id="hunt-result" class="try-result"></div>
 
 <script src="{{ '/assets/try/try.js' | relative_url }}"></script>

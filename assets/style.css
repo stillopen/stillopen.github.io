@@ -196,6 +196,12 @@ blockquote { margin: 20px 0; padding: 2px 18px; border-left: 2px solid var(--ink
 .heat-cell .more li { margin: 2px 0; line-height: 1.35; }
 
 /* The "Try it" page: the folder picker, the run's status, and the report in a frame. */
+.try-facts { max-width: 860px; margin: -8px 0 32px; }
+.try-facts dd { color: var(--mid); }
+@media (max-width: 600px) {
+  .try-facts { grid-template-columns: 1fr; gap: 4px 0; }
+  .try-facts dd { margin-bottom: 12px; }
+}
 .try-box { border: 1px dashed var(--cross); background: var(--panel); padding: 22px 24px; margin-bottom: 28px; }
 .try-box.is-over { border-color: var(--ink); border-style: solid; }
 .try-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -209,5 +215,10 @@ blockquote { margin: 20px 0; padding: 2px 18px; border-left: 2px solid var(--ink
 .try-lines { font: 12px/1.6 var(--mono); background: var(--panel); border: 1px solid var(--line); padding: 14px 16px;
   overflow-x: auto; white-space: pre-wrap; margin: 0 0 12px; }
 .try-links { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 0 14px; }
+.try-h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; margin: 40px 0 14px; }
+.try-hunt { max-height: 75vh; overflow: auto; white-space: pre; }
+.try-hunt .lv-critical { color: var(--hot); font-weight: 600; }
+.try-hunt .lv-high { color: var(--hot); }
+.try-hunt .lv-low, .try-hunt .lv-informational { color: var(--dim); }
 .try-frame { width: 100vw; margin-left: calc(50% - 50vw); height: 86vh; border: 0; border-top: 1px solid var(--line);
   background: var(--bg); }

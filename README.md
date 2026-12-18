@@ -18,7 +18,7 @@ The coverage page (`/coverage/`) reads `_data/coverage.json`. After the stillope
 python3 scripts/coverage_data.py --stillopen ../stillopen
 ```
 
-The "Try it" page (`/try/`) runs stillopen in the browser on Pyodide: `assets/try/stillopen.zip` (the skill folder) and `assets/try/demo.zip` (the demo app) come from this site, and Pyodide from jsDelivr at the version `assets/try/worker.mjs` pins. After a stillopen release, rebuild the zips with:
+The "Try it" page (`/try/`) runs stillopen's code checks and its log hunt in the browser on Pyodide: `assets/try/stillopen.zip` (the skill folder), `assets/try/demo.zip` (the demo app) and `assets/try/demo-logs.zip` (the demo's logs, from `demo/make_logs.py`, with its `hunt.config.json`) come from this site, and Pyodide from jsDelivr at the version `assets/try/worker.mjs` pins. After a stillopen release, rebuild the zips with:
 
 ```
 python3 scripts/try_bundle.py --stillopen ../stillopen

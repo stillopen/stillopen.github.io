@@ -1,9 +1,14 @@
 {
  "demo": {
-  "bytes": 26184,
-  "files": 64
+  "bytes": 26989,
+  "files": 65
  },
  "download_mb": 14.4,
+ "hunt": {
+  "demo_bytes": 14785,
+  "rules": 206,
+  "stories": 21
+ },
  "pyodide": {
   "bytes": 13530536,
   "python": "3.14.2",
@@ -11,8 +16,8 @@
   "version": "314.0.8"
  },
  "stillopen": {
-  "bytes": 1604470,
-  "files": 594,
+  "bytes": 1614888,
+  "files": 597,
   "version": "0.1.0"
  }
 }
